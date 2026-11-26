@@ -264,15 +264,13 @@
 </div>
 
 <div class="modal-bg hidden" id="mailModal">
-  <form class="modal compose" id="mailForm">
-    <h2>메일 회신</h2>
-    <div class="row"><b>받는 사람</b><span id="mTo"></span></div>
-    <div class="row"><b>보내는 사람</b><span id="mFrom"></span></div>
-    <input class="field" id="mSubject" type="text" placeholder="제목" maxlength="200" required>
-    <textarea class="field" id="mBody" placeholder="내용" required></textarea>
+  <div class="modal">
+    <h2>네이버웍스에서 메일을 열었습니다</h2>
+    <p>새 탭에 <b>def@deflab.kr</b> 메일 쓰기 창이 열렸습니다. 받는 사람, 제목, 인사말, 서명, 원래 문의가 채워져 있으니 본문만 쓰고 네이버웍스에서 <b>보내기</b>를 눌러 주세요.</p>
+    <p style="font-size:13px">새 탭이 안 열렸다면 <a id="mOpen" href="#" target="_blank" rel="noopener" style="font-weight:700">여기를 눌러 여세요</a>. 네이버웍스에 로그인되어 있어야 합니다.</p>
     <div class="err" id="mErr" role="alert"></div>
-    <div class="modal-actions"><button class="btn-cancel" type="button" id="mCancel">취소</button><button class="btn-primary" type="submit" id="mSend">보내기</button></div>
-  </form>
+    <div class="modal-actions"><button class="btn-cancel" type="button" id="mCancel">아직 안 보냄</button><button class="btn-primary" type="button" id="mDone">보냈어요 · 회신 완료</button></div>
+  </div>
 </div>
 
 <div class="toast hidden" id="toast" role="status"></div>
@@ -529,34 +527,36 @@
     }).catch(function () { $('pwSave').disabled = false; $('pwErr').textContent = '연결하지 못했습니다. 다시 시도해 주세요.'; });
   });
 
-  // 메일 회신: 관리자 페이지에서 바로 보내기 (보내는 주소 def@deflab.kr)
+  // 메일 회신: 네이버웍스(def@deflab.kr) 메일 쓰기 창을 미리 채워서 연다. 보내기는 네이버웍스에서.
   var mailTarget = null;
+  function worksComposeUrl(x) {
+    var subject = '[드에프] 문의 주셔서 감사합니다' + (x.company ? ' · ' + x.company : '');
+    var msg = String(x.message || ''); if (msg.length > 800) msg = msg.slice(0, 800) + ' …';
+    var body = '안녕하세요, ' + (x.company ? x.company + ' ' : '') + '담당자님.\n드에프(DEF)입니다. 홈페이지로 문의 주셔서 감사합니다.\n\n\n\n감사합니다.\n\n드에프 DEF\ndef@deflab.kr  |  agency-def.com\n\n\n---------- 보내주신 문의 (' + fmt(x.ts, true) + ') ----------\n' + msg;
+    return 'https://mail.worksmobile.com/w/compose?orderType=new&to=' + encodeURIComponent(x.email) + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
   function openReply(x) {
     mailTarget = x;
-    $('mTo').textContent = (x.company ? x.company + ' · ' : '') + x.email;
-    $('mFrom').innerHTML = state.from ? esc(state.from) : '드에프 DEF <span class="from-warn">(def@deflab.kr 연결 전: 답장은 def@deflab.kr로 옵니다)</span>';
-    $('mSubject').value = '[드에프] 문의 주셔서 감사합니다' + (x.company ? ' · ' + x.company : '');
-    $('mBody').value = '안녕하세요, ' + (x.company ? x.company + ' ' : '') + '담당자님.\n드에프(DEF)입니다. 홈페이지로 문의 주셔서 감사합니다.\n\n\n\n감사합니다.\n\n드에프 DEF\ndef@deflab.kr  |  agency-def.com\n\n\n---------- 보내주신 문의 (' + fmt(x.ts, true) + ') ----------\n' + (x.message || '');
+    var url = worksComposeUrl(x);
+    $('mOpen').href = url;
     $('mErr').textContent = '';
+    window.open(url, '_blank', 'noopener');
     $('mailModal').classList.remove('hidden');
-    setTimeout(function () { var t = $('mBody'); t.focus(); var pos = t.value.indexOf('\n\n\n\n') + 2; t.setSelectionRange(pos, pos); t.scrollTop = 0; }, 50);
   }
   $('mCancel').addEventListener('click', function () { $('mailModal').classList.add('hidden'); });
-  $('mailForm').addEventListener('submit', function (e) {
-    e.preventDefault();
+  $('mDone').addEventListener('click', function () {
     var x = mailTarget; if (!x) return;
-    var subject = $('mSubject').value.trim(), body = $('mBody').value;
-    if (!subject || !body.trim()) { $('mErr').textContent = '제목과 내용을 적어 주세요.'; return; }
-    if (!confirm(x.email + ' 로 메일을 보낼까요?')) return;
-    $('mSend').disabled = true; $('mSend').textContent = '보내는 중…'; $('mErr').textContent = '';
-    api({ action: 'reply', row: x.row, ts: x.ts, subject: subject, body: body }).then(function (d) {
-      $('mSend').disabled = false; $('mSend').textContent = '보내기';
-      if (!d.ok) { $('mErr').textContent = { email: '이 문의에는 올바른 이메일 주소가 없습니다.', moved: '시트가 바뀌었습니다. 새로고침 후 다시 시도해 주세요.', empty: '제목과 내용을 적어 주세요.', auth: '다시 로그인해 주세요.' }[d.error] || '보내지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
-      x.done = true; x.doneAt = d.doneAt || Date.now(); if (d.memo) x.memo = d.memo;
+    var d0 = new Date(), line = pad(d0.getMonth() + 1) + '/' + pad(d0.getDate()) + ' ' + pad(d0.getHours()) + ':' + pad(d0.getMinutes()) + ' 메일 회신';
+    var memo = x.memo ? x.memo + '\n' + line : line;
+    $('mDone').disabled = true;
+    api({ action: 'update', row: x.row, ts: x.ts, done: 'true', memo: memo }).then(function (d) {
+      $('mDone').disabled = false;
+      if (!d.ok) { $('mErr').textContent = d.error === 'moved' ? '시트가 바뀌었습니다. 새로고침 후 다시 눌러 주세요.' : '저장하지 못했습니다. 다시 눌러 주세요.'; return; }
+      x.done = true; x.doneAt = Date.now(); x.memo = memo;
       $('mailModal').classList.add('hidden');
-      toast('메일을 보냈습니다. 회신 완료로 표시했습니다.');
+      toast('회신 완료로 표시했습니다.');
       render();
-    }).catch(function () { $('mSend').disabled = false; $('mSend').textContent = '보내기'; $('mErr').textContent = '연결하지 못했습니다. 다시 시도해 주세요.'; });
+    }).catch(function () { $('mDone').disabled = false; $('mErr').textContent = '연결하지 못했습니다. 다시 눌러 주세요.'; });
   });
 
   $('loginForm').addEventListener('submit', function (e) {
