@@ -529,10 +529,25 @@
 
   // 메일 회신: 네이버웍스(def@deflab.kr) 메일 쓰기 창을 미리 채워서 연다. 보내기는 네이버웍스에서.
   var mailTarget = null;
+  // 담당자 칸("대표 / 윤세현", "진예서 / MD", "김민수 대표")에서 이름과 직함을 골라 "윤세현 대표님"으로
+  var TITLE_RE = /^(대표|대표이사|이사|상무|전무|부사장|사장|회장|본부장|실장|팀장|부장|차장|과장|대리|주임|사원|매니저|MD|엠디|원장|CEO|COO|CMO|CTO|PM|마케터|디렉터|책임|선임|수석|파트장|센터장|소장|국장|연구원|담당|담당자)$/i;
+  function greetName(raw) {
+    var s = String(raw || '').trim().replace(/님$/, '');
+    if (!s) return '담당자님';
+    var parts = s.split(/\s*[\/|,·]\s*/).filter(Boolean);
+    if (parts.length < 2) parts = s.split(/\s+/).filter(Boolean);
+    var name = '', title = '';
+    if (parts.length >= 2) {
+      var i = -1; for (var k = 0; k < parts.length; k++) if (TITLE_RE.test(parts[k])) { i = k; break; }
+      if (i >= 0) { title = parts[i]; name = parts.filter(function (_, j) { return j !== i; }).join(' '); }
+      else { name = parts[0]; title = parts.slice(1).join(' '); }
+    } else name = parts[0];
+    return (name + ' ' + title).trim() + '님';
+  }
   function worksComposeUrl(x) {
     var subject = '[드에프] 문의 주셔서 감사합니다' + (x.company ? ' · ' + x.company : '');
     var msg = String(x.message || ''); if (msg.length > 800) msg = msg.slice(0, 800) + ' …';
-    var body = '안녕하세요, ' + (x.company ? x.company + ' ' : '') + '담당자님.\n드에프(DEF)입니다. 홈페이지로 문의 주셔서 감사합니다.\n\n\n\n감사합니다.\n\n드에프 DEF\ndef@deflab.kr  |  agency-def.com\n\n\n---------- 보내주신 문의 (' + fmt(x.ts, true) + ') ----------\n' + msg;
+    var body = '안녕하세요. ' + greetName(x.name) + '.\n뷰티 전문 홈쇼핑 벤더사 (주)드에프 반연주 대표입니다.\n문의 주셔서 대단히 감사합니다.\n\n\n\n감사합니다.\n\n(주)드에프 대표 반연주\ndef@deflab.kr  |  agency-def.com\n\n\n---------- 보내주신 문의 (' + fmt(x.ts, true) + ') ----------\n' + msg;
     return 'https://mail.worksmobile.com/w/compose?orderType=new&to=' + encodeURIComponent(x.email) + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
   function openReply(x) {
