@@ -425,6 +425,13 @@
     $('list').innerHTML = rows.map(card).join('');
   }
 
+  // 첨부파일 칸: "파일명  https://드라이브링크" 줄마다 → 눌러서 여는 링크
+  function fileLinks(v) {
+    return String(v).split('\n').map(function (line) {
+      var m = line.match(/^(.*?)\s+(https:\/\/\S+)$/);
+      return m ? '<a href="' + esc(m[2]) + '" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">' + esc(m[1]) + '</a>' : esc(line);
+    }).join('<br>');
+  }
   function card(x) {
     var d = days(x.ts);
     var status = x.done ? '<span class="chip ok">회신 완료</span>'
@@ -445,7 +452,7 @@
         ((x.revenue || x.channel || x.files) ? '<div class="facts">' +
           (x.revenue ? '<div><b>연매출</b><span>' + esc(x.revenue) + '</span></div>' : '') +
           (x.channel ? '<div><b>주요 유통 채널</b><span>' + esc(x.channel) + '</span></div>' : '') +
-          (x.files ? '<div><b>첨부파일</b><span>' + esc(x.files) + '</span></div>' : '') +
+          (x.files ? '<div><b>첨부파일</b><span>' + fileLinks(x.files) + '</span></div>' : '') +
         '</div>' : '') +
         '<div class="msg' + (long ? ' clamp' : '') + '">' + esc(x.message) + '</div>' +
         (long ? '<button class="more" type="button" data-act="more">전체 보기</button>' : '') +
