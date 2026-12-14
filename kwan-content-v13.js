@@ -130,7 +130,7 @@ const US_TABS = [
   { id: 'usa-creators', ko: '크리에이터', en: 'Creators' },
   { id: 'usa-join', ko: 'For Creators', en: 'Join Us' },
 ];
-const CTA_US = { type: 'cta', title: '실력과 신뢰로 증명하겠습니다.', lead: '첫 미팅 30분 동안 브랜드의 지금과 목표를 듣습니다.', cta: '프로젝트 문의하기', go: 'contact' };
+const CTA_US = { type: 'cta', title: '실력과 신뢰로 증명하겠습니다.', lead: '브랜드의 지금과 목표를 먼저 듣겠습니다.', cta: '프로젝트 문의하기', go: 'contact' };
 
 const US = {
   'usa': [
