@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>슬로우 레시피 입점 상담 | DEF</title>
+<meta name="description" content="DEF는 슬로우 레시피(Slow Recipe)의 대한민국 공식 에이전시입니다. 입점 상담 신청서를 남겨 주시면 슬로우 레시피 팀에 연결해 드립니다.">
+<meta property="og:title" content="슬로우 레시피 입점 상담 | DEF">
+<meta property="og:description" content="슬로우 레시피 대한민국 공식 에이전시 DEF가 입점 상담을 연결해 드립니다.">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<script>
+// 홈페이지 문의와 같은 Apps Script: 구글 시트 "드에프 홈페이지 문의" 저장 + def@deflab.kr 알림
+window.DEF_INQUIRY_URL = 'https://script.google.com/macros/s/AKfycbwk3QnIo4NJyg2U3ukPYUYVvhkA3EmAPKzzzHhrm10UzIK57fWAzpuEALSWobkl6zMe6w/exec';
+window.defSendInquiry = function (d) {
+  var body = new URLSearchParams();
+  Object.keys(d).forEach(function (k) { body.append(k, d[k] == null ? '' : String(d[k])); });
+  body.append('page', location.pathname + location.hash);
+  return fetch(window.DEF_INQUIRY_URL, { method: 'POST', mode: 'no-cors', body: body }).then(function () { return true; }, function () { return false; });
+};
+</script>
+<style>
+:root{--g:#009844;--gd:#00733a;--ink:#17201b;--mute:#5b6660;--line:#d9e2dc;--soft:#eef7f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+.top b{font-size:18px;letter-spacing:.02em}
+.top span{color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);max-width:1180px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.badge{display:inline-block;background:var(--g);color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+.lead{color:var(--mute);font-size:17px;margin:0 0 26px}
+.steps{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
+.steps li{border-top:3px solid var(--g);padding-top:10px}
+.steps b{display:block}
+.steps span{font-size:15px;color:var(--mute)}
+.contact{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.contact a{color:var(--gd);font-weight:700}
+form{display:grid;gap:16px;background:var(--soft);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(0,152,68,.18)}
+textarea{min-height:150px;resize:vertical}
+.ph{color:#8a958f;font-size:13px;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button,.cats label{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pills button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats input{accent-color:var(--g);width:18px;height:18px;margin:0}
+.cats label:has(input:checked){border-color:var(--g);background:#e2f4e9;font-weight:700}
+.tiph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+details.tip{font-size:14px}
+details.tip summary{cursor:pointer;color:var(--gd);font-weight:700;list-style:none}
+details.tip summary::-webkit-details-marker{display:none}
+.tipbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0 10px;color:var(--mute)}
+.tipbox p{margin:0 0 8px}
+.tipbox .ex{display:block;background:var(--soft);border-radius:8px;padding:10px 12px;color:var(--ink);margin:6px 0 8px}
+input[type=file]{font-size:14px;width:100%}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.agree input{accent-color:var(--g);width:20px;height:20px;margin-top:2px;flex:none}
+.send{min-height:56px;border:0;border-radius:99px;background:var(--g);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.send:hover{background:var(--gd)}
+.send:disabled{background:#b9c3bd;cursor:wait}
+.send:focus-visible,.pills button:focus-visible{outline:3px solid #ff8a1f;outline-offset:2px}
+#sent{display:none;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--g);border-radius:14px;padding:16px}
+#sent.on{display:flex}
+#sent i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+#sent b{display:block}
+#sent span{font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="top"><div><b>DEF</b>&nbsp; <span>슬로우 레시피 대한민국 공식 에이전시</span></div><a href="https://agency-def.com/">agency-def.com</a></div>
+
+<main>
+  <section>
+    <span class="badge">Slow Recipe 입점 상담</span>
+    <h1>슬로우 레시피 입점, DEF가 팀에 바로 연결해 드립니다</h1>
+    <p class="lead">DEF는 슬로우 레시피(Slow Recipe)의 대한민국 공식 에이전시입니다. 아래 신청서를 남겨 주시면 내용을 확인한 뒤 슬로우 레시피 팀에 연결해, 입점 조건과 일정, 협업 범위를 안내해 드립니다.</p>
+    <ol class="steps">
+      <li><b>신청서 작성</b><span>브랜드와 제품, 원하는 진출 방향을 남겨 주세요.</span></li>
+      <li><b>DEF 검토·연결</b><span>DEF가 확인하고 슬로우 레시피 팀에 연결합니다.</span></li>
+      <li><b>입점 상담</b><span>슬로우 레시피 팀과 입점 조건과 협업을 정합니다.</span></li>
+    </ol>
+    <p class="contact">메일로도 받습니다. <a href="mailto:def@deflab.kr">def@deflab.kr</a><br>서울특별시 송파구 법원로 128 SKV1 B1005</p>
+  </section>
+
+  <form id="f" novalidate>
+    <div>
+      <span class="lbl">상담 범위 *</span>
+      <div class="pills" id="areas" role="group" aria-label="상담 범위">
+        <button type="button" aria-pressed="true">입점</button>
+        <button type="button" aria-pressed="false">입점 + 마케팅 협업</button>
+        <button type="button" aria-pressed="false">상담 후 결정</button>
+      </div>
+      <p class="ph">마케팅 협업: 인플루언서 시딩, 팝업, 미국 매장 입점, 콘텐츠 제작 등</p>
+    </div>
+    <div class="two">
+      <label><span class="lbl">회사명 / 브랜드명 *</span><input type="text" id="company" name="company" required autocomplete="organization"></label>
+      <label><span class="lbl">담당자 이름 / 직책 *</span><input type="text" id="name" name="name" required autocomplete="name"></label>
+      <label><span class="lbl">연락처 *</span><input type="tel" id="phone" name="phone" required autocomplete="tel"></label>
+      <label><span class="lbl">이메일 *</span><input type="email" id="email" name="email" required autocomplete="email"></label>
+    </div>
+    <label><span class="lbl">웹사이트</span><input type="text" id="site" name="site" placeholder="자사몰, SNS 주소"></label>
+    <div>
+      <span class="lbl">제품 카테고리 *</span>
+      <div class="cats" id="cats">
+        <label><input type="checkbox" name="cat" value="뷰티">뷰티</label>
+        <label><input type="checkbox" name="cat" value="바디·헤어·구강">바디·헤어·구강</label>
+        <label><input type="checkbox" name="cat" value="리빙·주방">리빙·주방</label>
+        <label><input type="checkbox" name="cat" value="패션·잡화">패션·잡화</label>
+        <label><input type="checkbox" name="cat" value="펫">펫</label>
+        <label><input type="checkbox" name="cat" value="헬스·푸드">헬스·푸드</label>
+        <label><input type="checkbox" name="cat" value="기타">기타</label>
+      </div>
+    </div>
+    <div class="two">
+      <label><span class="lbl">연매출 * (창업 첫해는 올해 예상 연매출)</span><input type="text" id="revenue" name="revenue" required placeholder="예: 약 30억 원"></label>
+      <label><span class="lbl">주요 유통 채널 *</span><input type="text" id="channel" name="channel" required placeholder="예: 자사몰, 올리브영, 아마존, 해외 수출"></label>
+    </div>
+    <div>
+      <div class="tiph"><span class="lbl" style="margin:0">문의 내용 *</span></div>
+      <details class="tip">
+        <summary>작성 팁 보기</summary>
+        <div class="tipbox">
+          <p>무엇을 적어야 할지 망설여지신다면, <b>우리 회사의 상황</b>을 알려 주시는 것이 가장 좋습니다. 예를 들면 이렇습니다.</p>
+          <span class="ex"><b>[회사 소개]</b> 스킨케어 브랜드를 운영하고 있습니다.<br><b>[주력 상품]</b> 베스트 제품은 ○○ 앰플입니다.<br><b>[유통 현황]</b> 올리브영 입점, 일본 수출 중입니다.<br><b>[해외 현황]</b> 미국은 아직 판매 경험이 없습니다.<br><b>[문의 목적]</b> 미국 소비자에게 직접 팔 채널을 찾고 있어 슬로우 레시피 입점을 문의드립니다.</span>
+          <p>비건·크루얼티 프리·플라스틱 프리 같은 인증이나 친환경 포장이 있다면 꼭 적어 주세요. 슬로우 레시피는 가치 기준으로 상품을 소개합니다. 무엇이든 <b>사실에 기반해</b> 적어 주시면 됩니다.</p>
+        </div>
+      </details>
+      <textarea id="message" name="message" required aria-label="문의 내용" placeholder="회사 소개, 주력 제품, 유통·해외 현황, 문의 목적을 편하게 적어 주세요."></textarea>
+    </div>
+    <label><span class="lbl">자료 첨부 (회사소개서, 제품소개서 등 · 선택)</span><input type="file" id="files" name="files" multiple accept=".pdf,.ppt,.pptx,.key,.doc,.docx,.hwp,.hwpx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"><span class="ph">PDF 권장 · 최대 5개, 합계 15MB. 더 큰 파일은 문의 내용에 링크로 적어 주세요.</span></label>
+    <label class="agree"><input type="checkbox" id="agree" required><span>[필수] 문의 응대와 슬로우 레시피 팀 연결을 위한 개인정보(회사명, 담당자, 연락처, 이메일) 수집 · 이용, 그리고 슬로우 레시피 운영사에 대한 제공에 동의합니다. 답변을 마친 날부터 1년 보관한 뒤 파기합니다.</span></label>
+    <p class="ph" id="err" role="alert" style="color:#c0392b;margin:0"></p>
+    <button class="send" id="send" type="submit">입점 상담 보내기 →</button>
+    <div id="sent" role="status"><i aria-hidden="true">✓</i><div><b>입점 상담이 정상적으로 접수되었습니다.</b><span>DEF가 확인한 뒤 최대 3일 안에 회신드리고, 슬로우 레시피 팀에 연결해 드리겠습니다. 감사합니다.</span></div></div>
+  </form>
+</main>
+
+<footer><span>© 2026 DEF. 주식회사 드에프 · 슬로우 레시피(Slow Recipe) 대한민국 공식 에이전시</span><span>def@deflab.kr — 서울특별시 송파구 법원로 128 SKV1 B1005</span></footer>
+
+<script>
+{
+  const f = document.getElementById('f'), send = document.getElementById('send'), sent = document.getElementById('sent'), err = document.getElementById('err');
+  const $ = id => document.getElementById(id);
+  const btns = [...document.querySelectorAll('#areas button')];
+  let area = '입점';
+  btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); area = b.textContent; }));
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    err.textContent = '';
+    const cats = [...f.querySelectorAll('input[name=cat]:checked')].map(x => x.value);
+    const miss = [...f.querySelectorAll('[required]')].find(x => x.type === 'checkbox' ? !x.checked : !x.value.trim());
+    if (miss) { err.textContent = miss.id === 'agree' ? '개인정보 수집·이용에 동의해 주세요.' : '* 표시된 항목을 모두 적어 주세요.'; miss.focus(); return; }
+    if (!cats.length) { err.textContent = '제품 카테고리를 하나 이상 골라 주세요.'; f.querySelector('input[name=cat]').focus(); return; }
+    if (!$('email').checkValidity()) { err.textContent = '이메일 주소를 확인해 주세요.'; $('email').focus(); return; }
+    const files = [...$('files').files];
+    const total = files.reduce((n, x) => n + x.size, 0);
+    if (files.length > 5) { err.textContent = '자료는 최대 5개까지 첨부할 수 있습니다.'; return; }
+    if (total > 15 * 1024 * 1024) { err.textContent = '첨부 자료는 합계 15MB까지 보낼 수 있습니다. 큰 파일은 문의 내용에 링크로 적어 주시거나 def@deflab.kr로 보내 주세요.'; return; }
+
+    send.disabled = true; send.textContent = '접수하는 중입니다… 잠시만 기다려 주세요'; sent.classList.remove('on');
+    const areaLabel = '슬로우레시피 입점 · ' + area;
+    const d = { area: areaLabel, company: $('company').value, name: $('name').value, tel: $('phone').value, email: $('email').value, web: $('site').value || '', revenue: $('revenue').value || '', channel: $('channel').value || '', message: '[제품 카테고리] ' + cats.join(', ') + '\n\n' + $('message').value };
+    const readB64 = x => new Promise((res, rej) => { const rd = new FileReader(); rd.onload = () => res(String(rd.result).split(',')[1] || ''); rd.onerror = rej; rd.readAsDataURL(x); });
+    Promise.all(files.map(readB64)).then(list => { list.forEach((b, i) => { d['file' + i + '_name'] = files[i].name; d['file' + i + '_type'] = files[i].type || 'application/octet-stream'; d['file' + i + '_data'] = b; }); }, () => {})
+      .then(() => window.defSendInquiry(d))
+      .then(ok => {
+        send.disabled = false; send.textContent = '입점 상담 보내기 →';
+        if (ok) { sent.classList.add('on'); f.reset(); btns.forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0))); area = '입점'; sent.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        else {
+          const body = ['상담 범위: ' + areaLabel, '회사/브랜드: ' + d.company, '담당자: ' + d.name, '연락처: ' + d.tel, '이메일: ' + d.email, '웹사이트: ' + (d.web || '-'), '연매출: ' + d.revenue, '주요 유통 채널: ' + d.channel, '', d.message].join('\n');
+          location.href = 'mailto:def@deflab.kr?subject=' + encodeURIComponent('[DEF 문의] ' + areaLabel + ' · ' + d.company) + '&body=' + encodeURIComponent(body);
+        }
+      });
+  });
+}
+</script>
+</body>
+</html>
