@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DEF 홈쇼핑 뷰티 오프라인 미팅 참가 신청</title>
+<meta name="description" content="2026년 12월 29일(화) 오후 2시, 송파구 문정동 인근. 홈쇼핑 진출을 고민하는 대표님 다섯 분을 초대합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="드에프">
+<meta property="og:url" content="https://agency-def.com/meeting/">
+<meta property="og:title" content="DEF 홈쇼핑 뷰티 오프라인 미팅 참가 신청">
+<meta property="og:description" content="12월 29일(화) 오후 2시, 송파구 문정동 인근. 홈쇼핑 진출을 고민하는 대표님 다섯 분을 초대합니다.">
+<meta property="og:image" content="https://agency-def.com/og-image.jpg">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<script>
+// 홈페이지 문의와 같은 Apps Script: 구글 시트 "드에프 홈페이지 문의" 저장 + def@deflab.kr 알림
+window.DEF_INQUIRY_URL = 'https://script.google.com/macros/s/AKfycbwk3QnIo4NJyg2U3ukPYUYVvhkA3EmAPKzzzHhrm10UzIK57fWAzpuEALSWobkl6zMe6w/exec';
+window.defSendInquiry = function (d) {
+  var body = new URLSearchParams();
+  Object.keys(d).forEach(function (k) { body.append(k, d[k] == null ? '' : String(d[k])); });
+  body.append('page', location.pathname + location.hash);
+  return fetch(window.DEF_INQUIRY_URL, { method: 'POST', mode: 'no-cors', body: body }).then(function () { return true; }, function () { return false; });
+};
+</script>
+<style>
+:root{--ink:#0E0E0E;--acc:#E8461E;--body:#2F2F2F;--fl:#B4B4B4;--fb:#4A4A4A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+p,h1,dl,dd{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,20px);border-bottom:1px solid var(--ink)}
+.top a{text-decoration:none}
+.logo{font-size:24px;font-weight:900;letter-spacing:-.04em}
+.logo i,h1 i{font-style:normal;color:var(--acc)}
+.top .home{font-size:14px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,5vw,80px);max-width:1280px;margin:0 auto;padding:clamp(36px,6vw,88px) max(5vw,20px)}
+@media(min-width:901px){.intro{position:sticky;top:40px;align-self:start}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,4.2vw,56px);font-weight:800;line-height:1.16;letter-spacing:-.045em;text-wrap:balance}
+.lead{margin-top:22px;font-size:18px;line-height:1.75;color:var(--body)}
+dl{margin-top:32px;border-top:1px solid var(--ink)}
+dl div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid #DADADA}
+dt{font-weight:700;color:var(--acc)}
+dd{font-weight:600}
+.after{margin-top:24px;color:var(--body)}
+form{display:grid;gap:22px;align-content:start;background:var(--ink);color:#fff;padding:clamp(24px,3vw,40px)}
+.lbl{display:block;font-size:14px;font-weight:500;color:var(--fl);margin-bottom:8px}
+input[type=text],input[type=tel],input[type=email],input[type=url],textarea{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--fb);border-radius:0;background:var(--ink);color:#fff;font:inherit;font-weight:500}
+textarea{min-height:170px;resize:vertical;display:block}
+::placeholder{color:#8C8C8C;opacity:1}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 16px}
+.area{display:inline-flex;align-items:center;height:44px;padding:0 20px;background:var(--acc);color:var(--ink);font-weight:700}
+input[type=file]{width:100%;padding:13px 14px;border:1px dashed #6A6A6A;color:#D0D0D0;font:inherit;font-size:14px}
+input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.hint{display:block;margin-top:8px;font-size:14px;color:var(--fl)}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#D6D6D6;cursor:pointer}
+.agree input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc)}
+#err{color:#FF8A6B;font-weight:600}
+#err:empty{display:none}
+.send{min-height:60px;border:0;background:var(--acc);color:var(--ink);font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.send:hover{background:#fff}
+.send:disabled{background:#6A6A6A;color:#fff;cursor:wait}
+.send:focus-visible,.agree input:focus-visible,input[type=file]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#sent{display:none;padding:20px;background:#fff;color:var(--ink)}
+#sent.on{display:block}
+#sent b{display:block;font-size:19px;margin-bottom:4px}
+footer{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding:24px max(5vw,20px);border-top:1px solid #DADADA;font-size:14px;color:#555}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="https://agency-def.com/" aria-label="드에프 홈페이지">DEF<i>.</i></a><a class="home" href="https://agency-def.com/">홈페이지 보기</a></header>
+
+<main>
+  <section class="intro">
+    <h1>DEF 홈쇼핑 뷰티 오프라인 미팅 참가 신청<i>.</i></h1>
+    <p class="lead">홈쇼핑에서 100억 브랜드를 만들어 온 저희가 홈쇼핑 진출을 고민하는 대표님 다섯 분을 초대합니다.</p>
+    <dl>
+      <div><dt>일시</dt><dd>2026년 12월 29일(화) 오후 2시</dd></div>
+      <div><dt>장소</dt><dd>송파구 문정동 인근</dd></div>
+      <div><dt>대상</dt><dd>연매출 50억 이상 또는 이에 준하는 기업의 대표자 혹은 의사결정권자</dd></div>
+      <div><dt>주제</dt><dd>홈쇼핑 뷰티 시장에서 살아남는 방법</dd></div>
+    </dl>
+    <p class="after">선정되신 분들께 개별적으로 연락드리겠습니다.</p>
+  </section>
+
+  <form id="f" novalidate>
+    <div><span class="lbl">문의 영역</span><span class="area">홈쇼핑</span></div>
+    <div class="two">
+      <label><span class="lbl">상호명 *</span><input type="text" id="company" required autocomplete="organization"></label>
+      <label><span class="lbl">담당자 (성함 및 직책) *</span><input type="text" id="name" required autocomplete="name"></label>
+      <label><span class="lbl">연락처 *</span><input type="tel" id="phone" required autocomplete="tel"></label>
+      <label><span class="lbl">이메일 *</span><input type="email" id="email" required autocomplete="email"></label>
+      <label><span class="lbl">웹사이트</span><input type="text" id="site" inputmode="url" autocomplete="url"></label>
+      <label><span class="lbl">연매출 *</span><input type="text" id="revenue" required></label>
+    </div>
+    <label><span class="lbl">주요 유통 채널 *</span><input type="text" id="channel" required></label>
+    <label><span class="lbl">첨부파일 : 회사 및 브랜드 소개 자료 (선택)</span><input type="file" id="files" multiple accept=".pdf,.ppt,.pptx,.key,.doc,.docx,.hwp,.hwpx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"><span class="hint">PDF 권장 · 최대 5개, 합계 25MB. 더 큰 파일은 문의 내용에 링크로 적어 주세요.</span></label>
+    <label><span class="lbl">문의 내용 *</span><textarea id="message" required placeholder="회사 소개 및 참가 목적을 작성해 주세요."></textarea></label>
+    <label class="agree"><input type="checkbox" id="agree" required><span>[필수] 참가 신청 확인 및 연락을 위한 개인정보(상호명, 담당자, 연락처, 이메일) 수집 · 이용에 동의합니다. 답변을 마친 날부터 1년 보관한 뒤 파기합니다.</span></label>
+    <p id="err" role="alert"></p>
+    <button class="send" id="send" type="submit">참가 신청하기</button>
+    <div id="sent" role="status" tabindex="-1"><b>참가 신청이 접수되었습니다.</b>선정되신 분들께 개별적으로 연락드리겠습니다. 감사합니다.</div>
+  </form>
+</main>
+
+<footer><span>© 2026 주식회사 드에프</span><span>def@deflab.kr · 서울특별시 송파구 법원로 128 SKV1 B1005</span></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const f = $('f'), send = $('send'), sent = $('sent'), err = $('err');
+  const AREA = '홈쇼핑 · 12/29 오프라인 미팅', LABEL = send.textContent, MAX = 25 * 1024 * 1024;
+  const fail = (msg, el) => { err.textContent = msg; if (el) el.focus(); };
+  const readB64 = x => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(x); });
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    err.textContent = ''; sent.classList.remove('on');
+    const miss = [...f.querySelectorAll('[required]')].find(x => x.type === 'checkbox' ? !x.checked : !x.value.trim());
+    if (miss) return fail(miss.id === 'agree' ? '개인정보 수집 · 이용에 동의해 주세요.' : '* 표시된 항목을 모두 적어 주세요.', miss);
+    if (!$('email').checkValidity()) return fail('이메일 주소를 확인해 주세요.', $('email'));
+    const files = [...$('files').files];
+    if (files.length > 5) return fail('자료는 최대 5개까지 첨부할 수 있습니다.', $('files'));
+    if (files.reduce((n, x) => n + x.size, 0) > MAX) return fail('첨부 자료는 합계 25MB까지 보낼 수 있습니다. 큰 파일은 문의 내용에 링크로 적어 주세요.', $('files'));
+
+    send.disabled = true; send.textContent = '접수하는 중입니다… 잠시만 기다려 주세요';
+    const done = () => { send.disabled = false; send.textContent = LABEL; };
+    const d = { area: AREA, company: $('company').value, name: $('name').value, tel: $('phone').value, email: $('email').value, web: $('site').value, revenue: $('revenue').value, channel: $('channel').value, message: $('message').value };
+    try {
+      const data = await Promise.all(files.map(readB64));
+      data.forEach((b, i) => { d['file' + i + '_name'] = files[i].name; d['file' + i + '_type'] = files[i].type || 'application/octet-stream'; d['file' + i + '_data'] = b; });
+    } catch (_) { done(); return fail('첨부파일을 읽지 못했습니다. 파일을 다시 선택해 주세요.', $('files')); }
+    const ok = await window.defSendInquiry(d);
+    done();
+    if (!ok) return fail('전송하지 못했습니다. 잠시 뒤 다시 시도해 주시거나 def@deflab.kr로 보내 주세요.');
+    f.reset(); sent.classList.add('on'); sent.focus({ preventScroll: true }); sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+</script>
+</body>
+</html>
