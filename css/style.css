@@ -65,18 +65,14 @@ body{margin:0}
 }
 
 /* 5. 히어로 */
-.hero{position:relative;overflow:hidden;height:440px;background:#010A2C;color:var(--white)}
-.hero picture:not(.film),.hero picture:not(.film) img{position:absolute;inset:0;width:100%;height:100%}
-.hero picture:not(.film) img{object-fit:cover;object-position:100% 50%}
-@media (min-width:600px) and (max-width:1279px){.hero picture:not(.film) img{object-position:34% 50%}}
-@media (max-width:599px){.hero picture:not(.film){inset:-172px auto auto 170px;height:700px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}}
-.hero .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .film img{display:block;width:100%;height:100%;object-fit:cover}
-.hero .film,.hero .film img{object-position:50% 0}
-.hero::after{content:"";position:absolute;inset:0 0 auto;height:96px;background:linear-gradient(180deg,rgba(2,11,56,.78),rgba(2,11,56,0));pointer-events:none}
-@media (min-width:600px) and (max-width:899px){.hero .film{left:44%;width:56%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}}
-@media (min-width:900px){.hero::after{display:none}.hero .film,.hero .film img{object-position:100% 50%}}
-@media (min-width:900px) and (max-width:1279px){.hero .film,.hero .film img{object-position:60% 50%}}
+.hero{position:relative;overflow:hidden;height:440px;background:var(--sapphire);color:var(--white)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-fit:cover;object-position:100% 50%}
+@media (min-width:600px) and (max-width:1279px){.hero picture img{object-position:34% 50%}}
+@media (max-width:599px){.hero{background:#020F47}.hero picture{inset:-172px auto auto 170px;height:700px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}}
+.hero .light{opacity:0;animation:glass-light 9s ease-in-out infinite alternate}
+@keyframes glass-light{0%,15%{opacity:0}85%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero .light{animation:none}}
 .hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:24px;padding-bottom:40px}
 .hero-caps{font-size:min(45px,11.5vw);letter-spacing:-.03em}
 .hero-sub{margin-top:16px;font-size:24px;font-weight:500;line-height:1.35;letter-spacing:-.03em}

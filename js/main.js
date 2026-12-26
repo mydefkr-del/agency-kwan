@@ -25,18 +25,6 @@
     window.matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches && !menu.hidden) toggle(false); });
   }
 
-  /* 2. 메인 첫 화면 영상. 재생이 안 되면 뒤의 정지 그림이 보인다. */
-  var film = $('[data-film]');
-  if (film) {
-    if (calm) { film.pause(); film.style.display = 'none'; }
-    else {
-      film.muted = true;
-      film.addEventListener('playing', function () { var s = film.previousElementSibling; if (s) s.style.visibility = 'hidden'; }, { once: true });
-      var p = film.play();
-      if (p && p.catch) p.catch(function () { film.style.display = 'none'; });
-    }
-  }
-
   /* 3. 경력 숫자: 화면에 들어오면 0에서 한 번만 올라간다. */
   var facts = $('[data-facts]');
   if (facts && !calm && 'IntersectionObserver' in window) {
