@@ -100,7 +100,9 @@
         add('file' + i + '_data', x);
       });
       add('page', location.pathname);
-      return fetch(INQUIRY_URL, { method: 'POST', mode: 'no-cors', body: body });
+      return fetch(INQUIRY_URL, { method: 'POST', body: body });
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) throw new Error('접수 실패: ' + (d && d.error));
     });
   }
   var form = $('[data-form]');
