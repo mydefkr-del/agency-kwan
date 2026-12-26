@@ -440,6 +440,9 @@ br.pc{display:none}
 .article{width:100%;max-width:calc(680px + var(--side)*2);margin:0 auto;padding:72px var(--side) 96px}
 .article h1{margin-top:16px;text-wrap:balance}
 .article-body{display:flex;flex-direction:column;gap:28px;margin-top:48px;min-height:320px;font-size:17px;line-height:1.8}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+.tags a,.tags span{display:block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:var(--small);line-height:1.5;color:var(--caption)}
+.tags a:hover{border-color:var(--black);color:var(--black)}
 .posts-s{margin-top:72px}
 @media (min-width:900px){
   .posts{margin-top:88px}
