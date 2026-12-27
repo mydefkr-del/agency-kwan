@@ -1,0 +1,43 @@
+name: 스레드 글을 인사이트에 올리기
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: insights
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: make
+        env:
+          INSIGHTS_FEED_URL: ${{ secrets.INSIGHTS_FEED_URL }}
+        run: python3 .github/scripts/insights.py
+      - id: push
+        if: steps.make.outputs.urls
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add insights sitemap.xml .github/insights-auto.json
+          git commit -m "Publish new Threads posts to insights"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
+      # 네이버·빙에 새 글 주소를 알린다(IndexNow)
+      - if: steps.make.outputs.urls
+        env:
+          URLS: ${{ steps.make.outputs.urls }}
+        run: |
+          last=$(echo "$URLS" | jq -r '.[-1]')
+          for i in $(seq 1 20); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$last")" = 200 ] && break; sleep 15; done
+          body=$(jq -nc --argjson u "$URLS" '{host:"agency-def.com",key:"9df7c223e593e330982756ef52639596",urlList:$u}')
+          for h in https://searchadvisor.naver.com/indexnow https://www.bing.com/indexnow; do
+            curl -s -o /dev/null -w "$h %{http_code}\n" -X POST "$h" -H 'Content-Type: application/json; charset=utf-8' -d "$body" || true
+          done

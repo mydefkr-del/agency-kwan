@@ -20,6 +20,7 @@
 - [미국 진출](https://agency-def.com/global/)
 - [성과](https://agency-def.com/works/)
 - [인사이트](https://agency-def.com/insights/)
+- [인사이트 RSS](https://agency-def.com/insights/rss.xml)
 - [문의하기](https://agency-def.com/contact/)
 
 ## 연락처
